@@ -47,7 +47,7 @@ The notebook downloads the data (about 73 MB) the first time it runs. A full run
 
 | Path | Content |
 | --- | --- |
-| `Introduction_to_Data_Science_Report.ipynb` | The full analysis, with comments and results |
+| `Introduction_to_Data_Science_Report.ipynb` | The full analysis, with explanations and results |
 | `requirements.txt` | The Python packages needed |
 | `docs/` | The project page and its charts |
 
