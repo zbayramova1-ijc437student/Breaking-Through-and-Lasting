@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Through and Lasting</title>
+<meta name="description" content="What lifts a song into the US Top 10, and which artists do it again? A data science project on the Billboard Hot 100.">
+<style>
+:root{--blue:#1f6fcb;--orange:#e0601d;--ink:#17181c;--soft:#5b606b;--line:#dfe2e8;--paper:#fff;--wash:#f3f5f9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:3px}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.5rem,7vw,4.6rem)}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:14px}
+h3{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 16px;max-width:66ch}
+header{background:var(--ink);color:#fff;padding:72px 0 64px}
+header .q{font-size:clamp(1.15rem,2.4vw,1.45rem);line-height:1.45;color:#d5d9e2;max-width:36em;margin:20px 0 32px}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{color:#fff;border:1.5px solid #6c7280;border-radius:6px;padding:10px 18px;text-decoration:none;font-weight:600}
+.links a:first-child{background:var(--blue);border-color:var(--blue)}
+.links a:hover{border-color:#fff}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.key{color:var(--soft);font-size:.95rem}
+.key b{color:var(--ink)}
+table.rank{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:20px}
+.rank th{text-align:left;font-size:.88rem;font-weight:600;color:var(--soft);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.rank th:nth-child(1){width:58px}.rank th:nth-child(2){width:180px}
+.rank td{padding:14px 14px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.rank .no{font-size:2rem;font-weight:800;width:58px;line-height:1}
+.rank .name{font-weight:700;font-size:1.12rem;width:170px}
+.meter{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;font-weight:700}
+.track{flex:1;height:12px;background:#e6e9ef;border-radius:6px;overflow:hidden;min-width:50px}
+.track i{display:block;height:100%;background:var(--blue)}
+.b .track i{background:var(--orange)}
+.all td{background:var(--wash)}
+.all td:first-child{padding-left:14px}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{color:var(--soft);font-size:.93rem;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 48px}
+.narrow img{max-width:760px}
+ul,ol{padding-left:1.2em;margin:0;max-width:66ch}
+li{margin-bottom:8px}
+footer{padding:40px 0 64px;color:var(--soft);font-size:.93rem}
+@media (max-width:640px){.rank th:nth-child(1){width:38px}.rank th:nth-child(2){width:96px}header{padding:48px 0}section{padding:46px 0}.rank .no{font-size:1.4rem;width:34px}.rank .name{width:92px;font-size:1rem}.meter{flex-direction:column;align-items:flex-start;gap:5px}.track{width:100%;flex:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Breaking Through and Lasting</h1>
+  <p class="q">What lifts a song into the US Top 10, and which artists do it again? I studied 20,405 songs from the Billboard Hot 100 to find out.</p>
+  <nav class="links" aria-label="Project links">
+    <a href="https://github.com/zbayramova1-ijc437student/Breaking-Through-and-Lasting/blob/main/Introduction_to_Data_Science_Report.ipynb">See the code</a>
+    <a href="https://github.com/zbayramova1-ijc437student/Breaking-Through-and-Lasting#run-the-code">Run it yourself</a>
+    <a href="https://github.com/zbayramova1-ijc437student">My profile</a>
+  </nav>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>Genre tops the chart for predicting a hit</h2>
+  <p>I gave a model one type of information at a time and tested it on later years. The same information that helps for songs hardly helps for artists.</p>
+  <p class="key"><b>How to read the scores:</b> 0.50 is guessing and 1.00 is perfect. The bars start at 0.50.</p>
+  <table class="rank">
+    <thead><tr><th scope="col"><span aria-label="Rank">No.</span></th><th scope="col">Information</th><th scope="col">Song reaches the Top 10</th><th scope="col">Artist returns</th></tr></thead>
+    <tbody>
+      <tr><td class="no">1</td><td class="name">Genre</td><td><div class="meter"><span class="track"><i style="width:42%"></i></span>0.71</div></td><td class="b"><div class="meter"><span class="track"><i style="width:0"></i></span>0.47</div></td></tr>
+      <tr><td class="no">2</td><td class="name">Artist's record</td><td><div class="meter"><span class="track"><i style="width:38%"></i></span>0.69</div></td><td class="b"><div class="meter"><span class="track"><i style="width:12%"></i></span>0.56</div></td></tr>
+      <tr><td class="no">3</td><td class="name">Lyrics</td><td><div class="meter"><span class="track"><i style="width:32%"></i></span>0.66</div></td><td class="b"><div class="meter"><span class="track"><i style="width:10%"></i></span>0.55</div></td></tr>
+      <tr><td class="no">4</td><td class="name">Sound</td><td><div class="meter"><span class="track"><i style="width:28%"></i></span>0.64</div></td><td class="b"><div class="meter"><span class="track"><i style="width:0"></i></span>0.49</div></td></tr>
+      <tr class="all"><td></td><td class="name">All together</td><td><div class="meter"><span class="track"><i style="width:52%"></i></span>0.76</div></td><td class="b"><div class="meter"><span class="track"><i style="width:12%"></i></span>0.56</div></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The model is better at ruling songs out than picking winners</h2>
+  <p>I sorted the test songs by their predicted chance. In the top fifth, 30% reached the Top 10. In the bottom fifth, only 1% did. A record label could use this to decide what to listen to first, but not to make the final choice.</p>
+  <figure><img src="figures/success_by_prediction.png" alt="Two bar charts. Songs: success rises from 1% to 30% across five groups. Artists: 27% in the lowest group and 39% to 44% in the others."><figcaption>Real success rate in five equal groups, from the lowest to the highest predicted chance.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A second hit comes quickly or not at all</h2>
+  <p>About 37% of artists had another Top 10 hit within five years of their first. After that, very few came back. My model could not tell reliably who would return, partly because there are far fewer artists than songs to learn from.</p>
+  <figure><img src="figures/return.png" alt="Line chart of artists with a second Top 10 hit, reaching 37% after five years, and return rates for six genres with overlapping intervals."><figcaption>Artists with a second Top 10 hit over time, and by genre.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Sound says less than you might expect</h2>
+  <p>Chart music became louder, less acoustic and less positive over the years. I therefore compared each song with the music of its own time. Even then, Top 10 songs were only slightly more danceable than other chart songs.</p>
+  <figure><img src="figures/audio_trends.png" alt="Six line charts showing how loudness, energy, danceability, positivity, acousticness and duration changed from 1965 to 2018."><figcaption>The typical chart song of each year, 1965 to 2018.</figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How I did it</h2>
+  <p>I checked the data first, because some songs were matched to karaoke versions and some "lyrics" were not lyrics at all. Then I trained on older years and tested on newer ones, as a label would have to do.</p>
+  <figure class="narrow"><img src="figures/methodology.png" alt="Diagram of five steps: gather, clean, create features, model and compare, with one study for songs and one for artists."></figure>
+</div></section>
+
+<section><div class="wrap two">
+  <div><h2>What to keep in mind</h2>
+  <ul><li>About a third of the chart is missing from 2011.</li><li>Every song had already entered the Hot 100, so songs that never charted are not covered.</li><li>The results show links, not causes. Marketing and radio play are not in the data.</li></ul></div>
+  <div><h2>Tools and data</h2>
+  <p>Python, pandas, scikit-learn, Matplotlib and Seaborn.</p>
+  <p>Data: <a href="https://doi.org/10.5281/zenodo.4904639">MusicOSet</a> by Silva, Mota and Moro (2019), shared by its authors.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Made by Zeinab Bayramova, MSc Data Science, University of Sheffield, for IJC437 Introduction to Data Science.</div></footer>
+</body>
+</html>
